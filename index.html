@@ -10,7 +10,7 @@
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gtaoxp.github.io">
-<meta property="og:title" content="Try it now!">
+<meta property="og:title" content="GTA Online XP Calculator">
 <meta property="og:description" content="Useful tool to calculate the XP necessary between two levels in GTA Online for Reputations Points (RP), Arena Points (AP) and LS Car Meet Reputation">
 <meta property="og:image" content="https://gtaoxp.github.io/assets/RP.png">
 <meta property="og:site_name" content="GTA Online XP Calculator">
@@ -30,12 +30,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-60NF2LCS54');
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9608236753665080"
      crossorigin="anonymous"></script>
-
 
 <head>
     <meta charset="UTF-8">
@@ -43,40 +41,82 @@
     <link rel="stylesheet" href="./css/main.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto">
     <link rel="icon" href="./assets/RP.png">
-    <link rel="page icon" href="./assets/RP.png">
     <title>GTA Online - XP Calculator</title>
 </head>
 
 <body>
-    <div class="container" onload="">
-        <img id="lumicon" src="./assets/lumicon.png" onclick="setLuminosity()">
-        <h1>GTA Online XP Calculator</h1>
+    <header>
+        <nav class="navbar">
+            <a href="./index.html" class="nav-logo">
+                <img src="./assets/RP.png" alt="GTA Online XP Logo">
+                <span>GTA Online XP</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./index.html" class="active">Calculator</a></li>
+                <li><a href="./about.html">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+            <button class="nav-theme-btn" onclick="setLuminosity()" title="Toggle dark mode">
+                <img id="lumicon" src="./assets/lumicon.png" alt="Toggle theme">
+            </button>
+        </nav>
+    </header>
 
-        <div>
-            <label for="select_type">Enter a level:</label>
-            <select id="select_type" onchange="calculateSingleLevel(), calculateBetweenLevels()">
-                <option value="RP">RP (Reputation Points)</option>
-                <option value="AP">AP (Arena Points)</option>
-                <option value="LSCM-RP">LSCM-RP (LS Car Meet Reputation Points)</option>
-            </select>
-        </div>
+    <main>
+        <div class="container">
+            <h1>GTA Online XP Calculator</h1>
 
-        <div>
-            <label for="singleLevel">Enter a level:</label>
-            <input type="number" id="singleLevel" placeholder="Level" oninput="calculateSingleLevel()">
-            <button onclick="calculateSingleLevel()">Calculate XP</button>
-            <p id="singleResult"></p>
-        </div>
+            <div class="input-group">
+                <label for="select_type">Point type:</label>
+                <select id="select_type" onchange="calculateSingleLevel(), calculateBetweenLevels()">
+                    <option value="RP">RP (Reputation Points)</option>
+                    <option value="AP">AP (Arena Points)</option>
+                    <option value="LSCM-RP">LSCM-RP (LS Car Meet Reputation Points)</option>
+                </select>
+            </div>
 
-        <div>
-            <label for="level1">Enter Level 1:</label>
-            <input type="number" id="level1" placeholder="Level 1" oninput="calculateBetweenLevels()">
-            <label for="level2">Enter Level 2:</label>
-            <input type="number" id="level2" placeholder="Level 2" oninput="calculateBetweenLevels()">
-            <button onclick="calculateBetweenLevels()">Calculate XP Between Levels</button>
-            <p id="betweenLevelsResult"></p>
+            <div class="card">
+                <h2>XP for a single level</h2>
+                <div class="input-group">
+                    <label for="singleLevel">Level:</label>
+                    <input type="number" id="singleLevel" placeholder="e.g. 100" min="1" oninput="calculateSingleLevel()">
+                </div>
+                <button onclick="calculateSingleLevel()">Calculate XP</button>
+                <p id="singleResult"></p>
+            </div>
+
+            <div class="card">
+                <h2>XP between two levels</h2>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="level1">From level:</label>
+                        <input type="number" id="level1" placeholder="e.g. 1" min="1" oninput="calculateBetweenLevels()">
+                    </div>
+                    <div class="input-group">
+                        <label for="level2">To level:</label>
+                        <input type="number" id="level2" placeholder="e.g. 200" min="1" oninput="calculateBetweenLevels()">
+                    </div>
+                </div>
+                <button onclick="calculateBetweenLevels()">Calculate XP Between Levels</button>
+                <p id="betweenLevelsResult"></p>
+            </div>
         </div>
-    </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-brand">GTA Online XP Calculator</p>
+            <nav class="footer-links">
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+                <a href="./privacy.html">Privacy Policy & ToS</a>
+                <a href="https://donate.maitregeek.eu" target="_blank" rel="noopener" class="footer-donate">☕ Support</a>
+                <a href="mailto:contact@maitregeek.eu">contact@maitregeek.eu</a>
+            </nav>
+            <p class="footer-copy">&copy; 2025 <a href="https://portfolio.maitregeek.eu" target="_blank">MaitreGEEK</a> &mdash; Not affiliated with Rockstar Games</p>
+        </div>
+    </footer>
+
 
     <script src="./js/levels.js"></script>
     <script src="./js/main.js"></script>
