@@ -27,7 +27,7 @@ function getXpNecessary(level, type) {
 			return 5 * level ** 2 + 45 * level;
 		} else return false;
 	} else if (type === "LSCM-RP") {
-		//LS Car Meet Rep is diffeerent for level before 200 and is maxed at level 1000
+		//LS Car Meet Rep is different for level before 200 and is maxed at level 1000
 		if (level <= 200) {
 			return (5 * level ** 2 + 195 * level) / 2;
 		} else if (level <= 1000) {
@@ -94,27 +94,17 @@ function calculateBetweenLevels() {
 	}
 }
 
-let luminosity = localStorage.getItem("luminosity") || "white"; // White default
-setLuminosity(luminosity);
-
-function setLuminosity(lum = undefined) {
-	if (!lum) {
-		luminosity = luminosity === "white" ? "black" : "white";
-		localStorage.setItem("luminosity", String(luminosity));
-	} else {
-		luminosity = lum;
-	}
-
-	const container = document.documentElement; //document.querySelector(".container")
-	const lumicon = document.getElementById("lumicon");
-
-	if (luminosity === "white") {
-		//Light Mode
-		container.classList.remove("dark");
-		lumicon.classList.remove("black-to-white");
-	} else {
-		//Dark Mode
-		container.classList.add("dark");
-		lumicon.classList.add("black-to-white");
-	}
+function setLuminosity() {
+	const body = document.body;
+	body.classList.toggle("dark");
+	localStorage.setItem(
+		"theme",
+		body.classList.contains("dark") ? "dark" : "light",
+	);
 }
+
+(() => {
+	if (localStorage.getItem("theme") === "dark") {
+		document.body.classList.add("dark");
+	}
+})();
