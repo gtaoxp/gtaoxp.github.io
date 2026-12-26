@@ -505,6 +505,16 @@ body.dark .footer-copy {
 	color: #a9a9b9;
 }
 
+.footer-copy a {
+	color: #c5c5ff;
+	text-decoration: underline;
+}
+
+.footer-copy a:hover,
+.footer-copy a:focus {
+	color: #ffffff;
+}
+
 .black-to-white {
 	filter: invert(100%);
 }
