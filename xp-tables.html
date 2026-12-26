@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA Online XP Tables — RP, AP &amp; LSCM Level Requirements</title>
+    <meta name="description" content="Complete GTA Online XP tables: Reputation Points (RP) from level 1 to 8000, Arena Points (AP) and LS Car Meet reputation, plus a leveling FAQ.">
+    <meta name="theme-color" content="#2d6eb9">
+    <link rel="canonical" href="https://gtaoxp.github.io/xp-tables.html">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto">
+    <link rel="icon" href="./assets/RP.png">
+<!-- InMobi Choice CMP (TCF 2.3) -->
+<script type="text/javascript" async=true>
+(function() {
+var host = window.location.hostname;
+var element = document.createElement('script');
+var firstScript = document.getElementsByTagName('script')[0];
+var url = 'https://cmp.inmobi.com'
+.concat('/choice/', 'dzP0Adh5HpXyw', '/', host, '/choice.js?tag_version=V3');
+var uspTries = 0;
+var uspTriesLimit = 3;
+element.async = true;
+element.type = 'text/javascript';
+element.src = url;
+
+firstScript.parentNode.insertBefore(element, firstScript);
+
+function makeStub() {
+var TCF_LOCATOR_NAME = '__tcfapiLocator';
+var queue = [];
+var win = window;
+var cmpFrame;
+
+function addFrame() {
+var doc = win.document;
+var otherCMP = !!(win.frames[TCF_LOCATOR_NAME]);
+
+if (!otherCMP) {
+if (doc.body) {
+var iframe = doc.createElement('iframe');
+
+iframe.style.cssText = 'display:none';
+iframe.name = TCF_LOCATOR_NAME;
+doc.body.appendChild(iframe);
+} else {
+setTimeout(addFrame, 5);
+}
+}
+return !otherCMP;
+}
+
+function tcfAPIHandler() {
+var gdprApplies;
+var args = arguments;
+
+if (!args.length) {
+return queue;
+} else if (args[0] === 'setGdprApplies') {
+if (
+args.length > 3 &&
+args[2] === 2 &&
+typeof args[3] === 'boolean'
+) {
+gdprApplies = args[3];
+if (typeof args[2] === 'function') {
+args[2]('set', true);
+}
+}
+} else if (args[0] === 'ping') {
+var retr = {
+gdprApplies: gdprApplies,
+cmpLoaded: false,
+cmpStatus: 'stub'
+};
+
+if (typeof args[2] === 'function') {
+args[2](retr);
+}
+} else {
+if(args[0] === 'init' && typeof args[3] === 'object') {
+args[3] = Object.assign(args[3], { tag_version: 'V3' });
+}
+queue.push(args);
+}
+}
+
+function postMessageEventHandler(event) {
+var msgIsString = typeof event.data === 'string';
+var json = {};
+
+try {
+if (msgIsString) {
+json = JSON.parse(event.data);
+} else {
+json = event.data;
+}
+} catch (ignore) {}
+
+var payload = json.__tcfapiCall;
+
+if (payload) {
+window.__tcfapi(
+payload.command,
+payload.version,
+function(retValue, success) {
+var returnMsg = {
+  __tcfapiReturn: {
+    returnValue: retValue,
+    success: success,
+    callId: payload.callId
+  }
+};
+if (msgIsString) {
+  returnMsg = JSON.stringify(returnMsg);
+}
+if (event && event.source && event.source.postMessage) {
+  event.source.postMessage(returnMsg, '*');
+}
+},
+payload.parameter
+);
+}
+}
+
+while (win) {
+try {
+if (win.frames[TCF_LOCATOR_NAME]) {
+cmpFrame = win;
+break;
+}
+} catch (ignore) {}
+
+if (win === window.top) {
+break;
+}
+win = win.parent;
+}
+if (!cmpFrame) {
+addFrame();
+win.__tcfapi = tcfAPIHandler;
+win.addEventListener('message', postMessageEventHandler, false);
+}
+};
+
+makeStub();
+
+function makeGppStub() {
+const CMP_ID = 10;
+const SUPPORTED_APIS = [
+'2:tcfeuv2',
+'6:uspv1',
+'7:usnatv1',
+'8:usca',
+'9:usvav1',
+'10:uscov1',
+'11:usutv1',
+'12:usctv1'
+];
+
+window.__gpp_addFrame = function (n) {
+if (!window.frames[n]) {
+if (document.body) {
+var i = document.createElement("iframe");
+i.style.cssText = "display:none";
+i.name = n;
+document.body.appendChild(i);
+} else {
+window.setTimeout(window.__gpp_addFrame, 10, n);
+}
+}
+};
+window.__gpp_stub = function () {
+var b = arguments;
+__gpp.queue = __gpp.queue || [];
+__gpp.events = __gpp.events || [];
+
+if (!b.length || (b.length == 1 && b[0] == "queue")) {
+return __gpp.queue;
+}
+
+if (b.length == 1 && b[0] == "events") {
+return __gpp.events;
+}
+
+var cmd = b[0];
+var clb = b.length > 1 ? b[1] : null;
+var par = b.length > 2 ? b[2] : null;
+if (cmd === "ping") {
+clb(
+{
+gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+cmpStatus: "stub", // possible values: stub, loading, loaded, error
+cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+signalStatus: "not ready", // possible values: not ready, ready
+supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+cmpId: CMP_ID, // IAB assigned CMP ID, may be 0 during stub/loading
+sectionList: [],
+applicableSections: [-1],
+gppString: "",
+parsedSections: {},
+},
+true
+);
+} else if (cmd === "addEventListener") {
+if (!("lastId" in __gpp)) {
+__gpp.lastId = 0;
+}
+__gpp.lastId++;
+var lnr = __gpp.lastId;
+__gpp.events.push({
+id: lnr,
+callback: clb,
+parameter: par,
+});
+clb(
+{
+eventName: "listenerRegistered",
+listenerId: lnr, // Registered ID of the listener
+data: true, // positive signal
+pingData: {
+  gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+  cmpStatus: "stub", // possible values: stub, loading, loaded, error
+  cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+  signalStatus: "not ready", // possible values: not ready, ready
+  supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+  cmpId: CMP_ID, // list of supported APIs
+  sectionList: [],
+  applicableSections: [-1],
+  gppString: "",
+  parsedSections: {},
+},
+},
+true
+);
+} else if (cmd === "removeEventListener") {
+var success = false;
+for (var i = 0; i < __gpp.events.length; i++) {
+if (__gpp.events[i].id == par) {
+__gpp.events.splice(i, 1);
+success = true;
+break;
+}
+}
+clb(
+{
+eventName: "listenerRemoved",
+listenerId: par, // Registered ID of the listener
+data: success, // status info
+pingData: {
+  gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+  cmpStatus: "stub", // possible values: stub, loading, loaded, error
+  cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+  signalStatus: "not ready", // possible values: not ready, ready
+  supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+  cmpId: CMP_ID, // CMP ID
+  sectionList: [],
+  applicableSections: [-1],
+  gppString: "",
+  parsedSections: {},
+},
+},
+true
+);
+} else if (cmd === "hasSection") {
+clb(false, true);
+} else if (cmd === "getSection" || cmd === "getField") {
+clb(null, true);
+}
+//queue all other commands
+else {
+__gpp.queue.push([].slice.apply(b));
+}
+};
+window.__gpp_msghandler = function (event) {
+var msgIsString = typeof event.data === "string";
+try {
+var json = msgIsString ? JSON.parse(event.data) : event.data;
+} catch (e) {
+var json = null;
+}
+if (typeof json === "object" && json !== null && "__gppCall" in json) {
+var i = json.__gppCall;
+window.__gpp(
+i.command,
+function (retValue, success) {
+var returnMsg = {
+  __gppReturn: {
+    returnValue: retValue,
+    success: success,
+    callId: i.callId,
+  },
+};
+event.source.postMessage(msgIsString ? JSON.stringify(returnMsg) : returnMsg, "*");
+},
+"parameter" in i ? i.parameter : null,
+"version" in i ? i.version : "1.1"
+);
+}
+};
+if (!("__gpp" in window) || typeof window.__gpp !== "function") {
+window.__gpp = window.__gpp_stub;
+window.addEventListener("message", window.__gpp_msghandler, false);
+window.__gpp_addFrame("__gppLocator");
+}
+};
+
+makeGppStub();
+
+var uspStubFunction = function() {
+var arg = arguments;
+if (typeof window.__uspapi !== uspStubFunction) {
+setTimeout(function() {
+if (typeof window.__uspapi !== 'undefined') {
+window.__uspapi.apply(window.__uspapi, arg);
+}
+}, 500);
+}
+};
+
+var checkIfUspIsReady = function() {
+uspTries++;
+if (window.__uspapi === uspStubFunction && uspTries < uspTriesLimit) {
+console.warn('USP is not accessible');
+} else {
+clearInterval(uspInterval);
+}
+};
+
+if (typeof window.__uspapi === 'undefined') {
+window.__uspapi = uspStubFunction;
+var uspInterval = setInterval(checkIfUspIsReady, 6000);
+}
+})();</script>
+<!-- End InMobi Choice tag -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9608236753665080" crossorigin="anonymous"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the maximum rank in GTA Online?","acceptedAnswer":{"@type":"Answer","text":"The rank system goes up to rank 8000. Beyond rank 98, progression follows a fixed formula: 25×L² + 23,575×L − 1,023,150 RP, where L is the target rank. In practice, very few players push past rank 100."}},{"@type":"Question","name":"What is the difference between RP, AP and LSCM reputation?","acceptedAnswer":{"@type":"Answer","text":"RP (Reputation Points) feeds your main career rank and unlocks rewards as you progress. AP (Arena Points) feeds the separate Arena rank introduced with the Arena War update. LSCM reputation is the progression track of the LS Car Meet. Each system has its own level curve and its own cap."}},{"@type":"Question","name":"Do weekly bonuses change these numbers?","acceptedAnswer":{"@type":"Answer","text":"No. The tables show the base XP required to reach each level. Bonuses such as Double RP weekends do not change any threshold — they simply let you earn the required points faster."}},{"@type":"Question","name":"Where do these numbers come from?","acceptedAnswer":{"@type":"Answer","text":"They combine values extracted from the game data by the community with formulas reproduced from observed in-game behaviour, then cross-checked against real results. The project is open source: if you spot an outdated value, please open an issue on GitHub."}},{"@type":"Question","name":"Is there a limit to Arena rank?","acceptedAnswer":{"@type":"Answer","text":"Yes. Arena rank is capped at 1000. The cumulative Arena Points needed follow the formula 5×L² + 45×L."}},{"@type":"Question","name":"How does LS Car Meet reputation work?","acceptedAnswer":{"@type":"Answer","text":"It uses a two-phase curve: below rank 200 the cumulative total is (5×L² + 195×L) / 2, and above that it becomes linear at 1,100×L + 100,500. The track is capped at rank 1000."}},{"@type":"Question","name":"Do I need an account to use the calculator?","acceptedAnswer":{"@type":"Answer","text":"No. The site is free, open source and runs entirely in your browser — no account, no download. See the privacy page for the minimal analytics that are used."}},{"@type":"Question","name":"Can I use these tables offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every page of this site is static HTML: you can save the page locally or browse the open-source repository on GitHub."}}]}</script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="./index.html" class="nav-logo">
+                <img src="./assets/RP.png" alt="GTA Online XP Logo">
+                <span>GTA Online XP</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./index.html">Calculator</a></li>
+                <li><a href="./xp-tables.html" class="active">XP Tables</a></li>
+                <li><a href="./about.html">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+            <button class="nav-theme-btn" onclick="setLuminosity()" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <img id="lumicon" src="./assets/lumicon.png" alt="" aria-hidden="true">
+            </button>
+        </nav>
+    </header>
+
+    <main class="page-main">
+        <div class="page-container">
+            <h1 class="page-title">GTA Online XP Tables</h1>
+
+            <section class="page-section">
+                <h2>How to read these tables</h2>
+                <p>
+                    Every progression system in GTA Online has three columns of interest. <strong>Total</strong> is the
+                    cumulative XP needed from rank 0 up to the listed level. <strong>Per level</strong> is the XP needed
+                    to go from the previous level to the listed one &mdash; useful when you want to know exactly how far
+                    a single session will take you.
+                </p>
+                <p>
+                    Three separate tracks are covered: <strong>RP</strong> (Reputation Points, your main career rank),
+                    <strong>AP</strong> (Arena Points, the Arena War rank) and <strong>LSCM-RP</strong> (LS Car Meet
+                    reputation). Need a value that is not listed, or XP between two arbitrary levels? Use the
+                    <a href="./index.html">calculator</a> instead.
+                </p>
+            </section>
+
+            <section class="page-section">
+                <h2 id="rp">Reputation Points (RP) &mdash; main rank</h2>
+                <p>
+                    Values below are the cumulative RP required from rank 0, for ranks 1 to 98. Beyond rank 98 the game
+                    switches to a fixed quadratic formula, so the milestone table below is formula-derived. The rank
+                    system is capped at rank 8000.
+                </p>
+            <div class="xp-table-wrap">
+                <table class="xp-table">
+                    <caption>RP required per rank (levels 1&ndash;98)</caption>
+                    <thead>
+                        <tr><th scope="col">Level</th><th scope="col">Total RP</th><th scope="col">RP for this level</th></tr>
+                    </thead>
+                    <tbody>
+                <tr><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td>2</td><td>800</td><td>800</td></tr>
+                <tr><td>3</td><td>2,100</td><td>1,300</td></tr>
+                <tr><td>4</td><td>3,800</td><td>1,700</td></tr>
+                <tr><td>5</td><td>6,100</td><td>2,300</td></tr>
+                <tr><td>6</td><td>9,500</td><td>3,400</td></tr>
+                <tr><td>7</td><td>12,500</td><td>3,000</td></tr>
+                <tr><td>8</td><td>16,000</td><td>3,500</td></tr>
+                <tr><td>9</td><td>19,800</td><td>3,800</td></tr>
+                <tr><td>10</td><td>24,000</td><td>4,200</td></tr>
+                <tr><td>11</td><td>28,500</td><td>4,500</td></tr>
+                <tr><td>12</td><td>33,400</td><td>4,900</td></tr>
+                <tr><td>13</td><td>38,700</td><td>5,300</td></tr>
+                <tr><td>14</td><td>44,200</td><td>5,500</td></tr>
+                <tr><td>15</td><td>50,200</td><td>6,000</td></tr>
+                <tr><td>16</td><td>56,400</td><td>6,200</td></tr>
+                <tr><td>17</td><td>63,000</td><td>6,600</td></tr>
+                <tr><td>18</td><td>69,900</td><td>6,900</td></tr>
+                <tr><td>19</td><td>77,100</td><td>7,200</td></tr>
+                <tr><td>20</td><td>84,700</td><td>7,600</td></tr>
+                <tr><td>21</td><td>92,500</td><td>7,800</td></tr>
+                <tr><td>22</td><td>100,700</td><td>8,200</td></tr>
+                <tr><td>23</td><td>109,200</td><td>8,500</td></tr>
+                <tr><td>24</td><td>118,000</td><td>8,800</td></tr>
+                <tr><td>25</td><td>127,100</td><td>9,100</td></tr>
+                <tr><td>26</td><td>136,500</td><td>9,400</td></tr>
+                <tr><td>27</td><td>146,200</td><td>9,700</td></tr>
+                <tr><td>28</td><td>156,200</td><td>10,000</td></tr>
+                <tr><td>29</td><td>166,500</td><td>10,300</td></tr>
+                <tr><td>30</td><td>177,100</td><td>10,600</td></tr>
+                <tr><td>31</td><td>188,000</td><td>10,900</td></tr>
+                <tr><td>32</td><td>199,200</td><td>11,200</td></tr>
+                <tr><td>33</td><td>210,700</td><td>11,500</td></tr>
+                <tr><td>34</td><td>222,400</td><td>11,700</td></tr>
+                <tr><td>35</td><td>234,500</td><td>12,100</td></tr>
+                <tr><td>36</td><td>246,800</td><td>12,300</td></tr>
+                <tr><td>37</td><td>259,400</td><td>12,600</td></tr>
+                <tr><td>38</td><td>272,300</td><td>12,900</td></tr>
+                <tr><td>39</td><td>285,500</td><td>13,200</td></tr>
+                <tr><td>40</td><td>299,000</td><td>13,500</td></tr>
+                <tr><td>41</td><td>312,700</td><td>13,700</td></tr>
+                <tr><td>42</td><td>326,800</td><td>14,100</td></tr>
+                <tr><td>43</td><td>341,000</td><td>14,200</td></tr>
+                <tr><td>44</td><td>355,600</td><td>14,600</td></tr>
+                <tr><td>45</td><td>370,500</td><td>14,900</td></tr>
+                <tr><td>46</td><td>385,600</td><td>15,100</td></tr>
+                <tr><td>47</td><td>401,000</td><td>15,400</td></tr>
+                <tr><td>48</td><td>416,600</td><td>15,600</td></tr>
+                <tr><td>49</td><td>432,600</td><td>16,000</td></tr>
+                <tr><td>50</td><td>448,800</td><td>16,200</td></tr>
+                <tr><td>51</td><td>465,200</td><td>16,400</td></tr>
+                <tr><td>52</td><td>482,000</td><td>16,800</td></tr>
+                <tr><td>53</td><td>499,000</td><td>17,000</td></tr>
+                <tr><td>54</td><td>516,300</td><td>17,300</td></tr>
+                <tr><td>55</td><td>533,800</td><td>17,500</td></tr>
+                <tr><td>56</td><td>551,600</td><td>17,800</td></tr>
+                <tr><td>57</td><td>569,600</td><td>18,000</td></tr>
+                <tr><td>58</td><td>588,000</td><td>18,400</td></tr>
+                <tr><td>59</td><td>606,500</td><td>18,500</td></tr>
+                <tr><td>60</td><td>625,400</td><td>18,900</td></tr>
+                <tr><td>61</td><td>644,500</td><td>19,100</td></tr>
+                <tr><td>62</td><td>663,800</td><td>19,300</td></tr>
+                <tr><td>63</td><td>683,400</td><td>19,600</td></tr>
+                <tr><td>64</td><td>703,300</td><td>19,900</td></tr>
+                <tr><td>65</td><td>723,400</td><td>20,100</td></tr>
+                <tr><td>66</td><td>743,800</td><td>20,400</td></tr>
+                <tr><td>67</td><td>764,500</td><td>20,700</td></tr>
+                <tr><td>68</td><td>785,400</td><td>20,900</td></tr>
+                <tr><td>69</td><td>806,500</td><td>21,100</td></tr>
+                <tr><td>70</td><td>827,900</td><td>21,400</td></tr>
+                <tr><td>71</td><td>849,600</td><td>21,700</td></tr>
+                <tr><td>72</td><td>871,500</td><td>21,900</td></tr>
+                <tr><td>73</td><td>893,600</td><td>22,100</td></tr>
+                <tr><td>74</td><td>916,000</td><td>22,400</td></tr>
+                <tr><td>75</td><td>938,700</td><td>22,700</td></tr>
+                <tr><td>76</td><td>961,600</td><td>22,900</td></tr>
+                <tr><td>77</td><td>984,700</td><td>23,100</td></tr>
+                <tr><td>78</td><td>1,008,100</td><td>23,400</td></tr>
+                <tr><td>79</td><td>1,031,800</td><td>23,700</td></tr>
+                <tr><td>80</td><td>1,055,700</td><td>23,900</td></tr>
+                <tr><td>81</td><td>1,079,800</td><td>24,100</td></tr>
+                <tr><td>82</td><td>1,104,200</td><td>24,400</td></tr>
+                <tr><td>83</td><td>1,128,800</td><td>24,600</td></tr>
+                <tr><td>84</td><td>1,153,700</td><td>24,900</td></tr>
+                <tr><td>85</td><td>1,178,800</td><td>25,100</td></tr>
+                <tr><td>86</td><td>1,204,200</td><td>25,400</td></tr>
+                <tr><td>87</td><td>1,229,800</td><td>25,600</td></tr>
+                <tr><td>88</td><td>1,255,600</td><td>25,800</td></tr>
+                <tr><td>89</td><td>1,281,700</td><td>26,100</td></tr>
+                <tr><td>90</td><td>1,308,100</td><td>26,400</td></tr>
+                <tr><td>91</td><td>1,334,600</td><td>26,500</td></tr>
+                <tr><td>92</td><td>1,361,400</td><td>26,800</td></tr>
+                <tr><td>93</td><td>1,388,500</td><td>27,100</td></tr>
+                <tr><td>94</td><td>1,415,800</td><td>27,300</td></tr>
+                <tr><td>95</td><td>1,443,300</td><td>27,500</td></tr>
+                <tr><td>96</td><td>1,471,100</td><td>27,800</td></tr>
+                <tr><td>97</td><td>1,499,100</td><td>28,000</td></tr>
+                <tr><td>98</td><td>1,527,300</td><td>28,200</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="xp-table-wrap">
+                <table class="xp-table xp-table-mini">
+                    <caption>RP milestones beyond rank 98 (formula)</caption>
+                    <thead>
+                        <tr><th scope="col">Level</th><th scope="col">Total RP</th></tr>
+                    </thead>
+                    <tbody>
+                <tr><td>99</td><td>1,555,800</td></tr>
+                <tr><td>100</td><td>1,584,350</td></tr>
+                <tr><td>150</td><td>3,075,600</td></tr>
+                <tr><td>200</td><td>4,691,850</td></tr>
+                <tr><td>300</td><td>8,299,350</td></tr>
+                <tr><td>500</td><td>17,014,350</td></tr>
+                <tr><td>750</td><td>30,720,600</td></tr>
+                <tr><td>1000</td><td>47,551,850</td></tr>
+                <tr><td>2000</td><td>146,126,850</td></tr>
+                <tr><td>5000</td><td>741,851,850</td></tr>
+                <tr><td>8000</td><td>1,787,576,850</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            </section>
+
+            <section class="page-section">
+                <h2 id="ap">Arena Points (AP) &mdash; Arena War rank</h2>
+                <p>
+                    Arena rank runs on its own curve, capped at rank 1000. The tables below cover ranks 1 to 100 plus
+                    the main milestones; for any other value use the <a href="./index.html">calculator</a>.
+                </p>
+            <div class="xp-table-wrap">
+                <table class="xp-table">
+                    <caption>AP required per rank (levels 1&ndash;100)</caption>
+                    <thead>
+                        <tr><th scope="col">Level</th><th scope="col">Total AP</th><th scope="col">AP for this level</th></tr>
+                    </thead>
+                    <tbody>
+                <tr><td>1</td><td>50</td><td>50</td></tr>
+                <tr><td>2</td><td>110</td><td>60</td></tr>
+                <tr><td>3</td><td>180</td><td>70</td></tr>
+                <tr><td>4</td><td>260</td><td>80</td></tr>
+                <tr><td>5</td><td>350</td><td>90</td></tr>
+                <tr><td>6</td><td>450</td><td>100</td></tr>
+                <tr><td>7</td><td>560</td><td>110</td></tr>
+                <tr><td>8</td><td>680</td><td>120</td></tr>
+                <tr><td>9</td><td>810</td><td>130</td></tr>
+                <tr><td>10</td><td>950</td><td>140</td></tr>
+                <tr><td>11</td><td>1,100</td><td>150</td></tr>
+                <tr><td>12</td><td>1,260</td><td>160</td></tr>
+                <tr><td>13</td><td>1,430</td><td>170</td></tr>
+                <tr><td>14</td><td>1,610</td><td>180</td></tr>
+                <tr><td>15</td><td>1,800</td><td>190</td></tr>
+                <tr><td>16</td><td>2,000</td><td>200</td></tr>
+                <tr><td>17</td><td>2,210</td><td>210</td></tr>
+                <tr><td>18</td><td>2,430</td><td>220</td></tr>
+                <tr><td>19</td><td>2,660</td><td>230</td></tr>
+                <tr><td>20</td><td>2,900</td><td>240</td></tr>
+                <tr><td>21</td><td>3,150</td><td>250</td></tr>
+                <tr><td>22</td><td>3,410</td><td>260</td></tr>
+                <tr><td>23</td><td>3,680</td><td>270</td></tr>
+                <tr><td>24</td><td>3,960</td><td>280</td></tr>
+                <tr><td>25</td><td>4,250</td><td>290</td></tr>
+                <tr><td>26</td><td>4,550</td><td>300</td></tr>
+                <tr><td>27</td><td>4,860</td><td>310</td></tr>
+                <tr><td>28</td><td>5,180</td><td>320</td></tr>
+                <tr><td>29</td><td>5,510</td><td>330</td></tr>
+                <tr><td>30</td><td>5,850</td><td>340</td></tr>
+                <tr><td>31</td><td>6,200</td><td>350</td></tr>
+                <tr><td>32</td><td>6,560</td><td>360</td></tr>
+                <tr><td>33</td><td>6,930</td><td>370</td></tr>
+                <tr><td>34</td><td>7,310</td><td>380</td></tr>
+                <tr><td>35</td><td>7,700</td><td>390</td></tr>
+                <tr><td>36</td><td>8,100</td><td>400</td></tr>
+                <tr><td>37</td><td>8,510</td><td>410</td></tr>
+                <tr><td>38</td><td>8,930</td><td>420</td></tr>
+                <tr><td>39</td><td>9,360</td><td>430</td></tr>
+                <tr><td>40</td><td>9,800</td><td>440</td></tr>
+                <tr><td>41</td><td>10,250</td><td>450</td></tr>
+                <tr><td>42</td><td>10,710</td><td>460</td></tr>
+                <tr><td>43</td><td>11,180</td><td>470</td></tr>
+                <tr><td>44</td><td>11,660</td><td>480</td></tr>
+                <tr><td>45</td><td>12,150</td><td>490</td></tr>
+                <tr><td>46</td><td>12,650</td><td>500</td></tr>
+                <tr><td>47</td><td>13,160</td><td>510</td></tr>
+                <tr><td>48</td><td>13,680</td><td>520</td></tr>
+                <tr><td>49</td><td>14,210</td><td>530</td></tr>
+                <tr><td>50</td><td>14,750</td><td>540</td></tr>
+                <tr><td>51</td><td>15,300</td><td>550</td></tr>
+                <tr><td>52</td><td>15,860</td><td>560</td></tr>
+                <tr><td>53</td><td>16,430</td><td>570</td></tr>
+                <tr><td>54</td><td>17,010</td><td>580</td></tr>
+                <tr><td>55</td><td>17,600</td><td>590</td></tr>
+                <tr><td>56</td><td>18,200</td><td>600</td></tr>
+                <tr><td>57</td><td>18,810</td><td>610</td></tr>
+                <tr><td>58</td><td>19,430</td><td>620</td></tr>
+                <tr><td>59</td><td>20,060</td><td>630</td></tr>
+                <tr><td>60</td><td>20,700</td><td>640</td></tr>
+                <tr><td>61</td><td>21,350</td><td>650</td></tr>
+                <tr><td>62</td><td>22,010</td><td>660</td></tr>
+                <tr><td>63</td><td>22,680</td><td>670</td></tr>
+                <tr><td>64</td><td>23,360</td><td>680</td></tr>
+                <tr><td>65</td><td>24,050</td><td>690</td></tr>
+                <tr><td>66</td><td>24,750</td><td>700</td></tr>
+                <tr><td>67</td><td>25,460</td><td>710</td></tr>
+                <tr><td>68</td><td>26,180</td><td>720</td></tr>
+                <tr><td>69</td><td>26,910</td><td>730</td></tr>
+                <tr><td>70</td><td>27,650</td><td>740</td></tr>
+                <tr><td>71</td><td>28,400</td><td>750</td></tr>
+                <tr><td>72</td><td>29,160</td><td>760</td></tr>
+                <tr><td>73</td><td>29,930</td><td>770</td></tr>
+                <tr><td>74</td><td>30,710</td><td>780</td></tr>
+                <tr><td>75</td><td>31,500</td><td>790</td></tr>
+                <tr><td>76</td><td>32,300</td><td>800</td></tr>
+                <tr><td>77</td><td>33,110</td><td>810</td></tr>
+                <tr><td>78</td><td>33,930</td><td>820</td></tr>
+                <tr><td>79</td><td>34,760</td><td>830</td></tr>
+                <tr><td>80</td><td>35,600</td><td>840</td></tr>
+                <tr><td>81</td><td>36,450</td><td>850</td></tr>
+                <tr><td>82</td><td>37,310</td><td>860</td></tr>
+                <tr><td>83</td><td>38,180</td><td>870</td></tr>
+                <tr><td>84</td><td>39,060</td><td>880</td></tr>
+                <tr><td>85</td><td>39,950</td><td>890</td></tr>
+                <tr><td>86</td><td>40,850</td><td>900</td></tr>
+                <tr><td>87</td><td>41,760</td><td>910</td></tr>
+                <tr><td>88</td><td>42,680</td><td>920</td></tr>
+                <tr><td>89</td><td>43,610</td><td>930</td></tr>
+                <tr><td>90</td><td>44,550</td><td>940</td></tr>
+                <tr><td>91</td><td>45,500</td><td>950</td></tr>
+                <tr><td>92</td><td>46,460</td><td>960</td></tr>
+                <tr><td>93</td><td>47,430</td><td>970</td></tr>
+                <tr><td>94</td><td>48,410</td><td>980</td></tr>
+                <tr><td>95</td><td>49,400</td><td>990</td></tr>
+                <tr><td>96</td><td>50,400</td><td>1,000</td></tr>
+                <tr><td>97</td><td>51,410</td><td>1,010</td></tr>
+                <tr><td>98</td><td>52,430</td><td>1,020</td></tr>
+                <tr><td>99</td><td>53,460</td><td>1,030</td></tr>
+                <tr><td>100</td><td>54,500</td><td>1,040</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="xp-table-wrap">
+                <table class="xp-table xp-table-mini">
+                    <caption>AP milestones (levels 250&ndash;1000)</caption>
+                    <thead>
+                        <tr><th scope="col">Level</th><th scope="col">Total AP</th></tr>
+                    </thead>
+                    <tbody>
+                <tr><td>250</td><td>323,750</td></tr>
+                <tr><td>500</td><td>1,272,500</td></tr>
+                <tr><td>750</td><td>2,846,250</td></tr>
+                <tr><td>1000</td><td>5,045,000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            </section>
+
+            <section class="page-section">
+                <h2 id="lscm">LS Car Meet reputation (LSCM-RP)</h2>
+                <p>
+                    LS Car Meet reputation uses a two-phase curve: quadratic below rank 200, linear above it, with a cap
+                    at rank 1000.
+                </p>
+            <div class="xp-table-wrap">
+                <table class="xp-table">
+                    <caption>LSCM reputation per rank (levels 1&ndash;100)</caption>
+                    <thead>
+                        <tr><th scope="col">Level</th><th scope="col">Total LSCM-RP</th><th scope="col">Rep for this level</th></tr>
+                    </thead>
+                    <tbody>
+                <tr><td>1</td><td>100</td><td>100</td></tr>
+                <tr><td>2</td><td>205</td><td>105</td></tr>
+                <tr><td>3</td><td>315</td><td>110</td></tr>
+                <tr><td>4</td><td>430</td><td>115</td></tr>
+                <tr><td>5</td><td>550</td><td>120</td></tr>
+                <tr><td>6</td><td>675</td><td>125</td></tr>
+                <tr><td>7</td><td>805</td><td>130</td></tr>
+                <tr><td>8</td><td>940</td><td>135</td></tr>
+                <tr><td>9</td><td>1,080</td><td>140</td></tr>
+                <tr><td>10</td><td>1,225</td><td>145</td></tr>
+                <tr><td>11</td><td>1,375</td><td>150</td></tr>
+                <tr><td>12</td><td>1,530</td><td>155</td></tr>
+                <tr><td>13</td><td>1,690</td><td>160</td></tr>
+                <tr><td>14</td><td>1,855</td><td>165</td></tr>
+                <tr><td>15</td><td>2,025</td><td>170</td></tr>
+                <tr><td>16</td><td>2,200</td><td>175</td></tr>
+                <tr><td>17</td><td>2,380</td><td>180</td></tr>
+                <tr><td>18</td><td>2,565</td><td>185</td></tr>
+                <tr><td>19</td><td>2,755</td><td>190</td></tr>
+                <tr><td>20</td><td>2,950</td><td>195</td></tr>
+                <tr><td>21</td><td>3,150</td><td>200</td></tr>
+                <tr><td>22</td><td>3,355</td><td>205</td></tr>
+                <tr><td>23</td><td>3,565</td><td>210</td></tr>
+                <tr><td>24</td><td>3,780</td><td>215</td></tr>
+                <tr><td>25</td><td>4,000</td><td>220</td></tr>
+                <tr><td>26</td><td>4,225</td><td>225</td></tr>
+                <tr><td>27</td><td>4,455</td><td>230</td></tr>
+                <tr><td>28</td><td>4,690</td><td>235</td></tr>
+                <tr><td>29</td><td>4,930</td><td>240</td></tr>
+                <tr><td>30</td><td>5,175</td><td>245</td></tr>
+                <tr><td>31</td><td>5,425</td><td>250</td></tr>
+                <tr><td>32</td><td>5,680</td><td>255</td></tr>
+                <tr><td>33</td><td>5,940</td><td>260</td></tr>
+                <tr><td>34</td><td>6,205</td><td>265</td></tr>
+                <tr><td>35</td><td>6,475</td><td>270</td></tr>
+                <tr><td>36</td><td>6,750</td><td>275</td></tr>
+                <tr><td>37</td><td>7,030</td><td>280</td></tr>
+                <tr><td>38</td><td>7,315</td><td>285</td></tr>
+                <tr><td>39</td><td>7,605</td><td>290</td></tr>
+                <tr><td>40</td><td>7,900</td><td>295</td></tr>
+                <tr><td>41</td><td>8,200</td><td>300</td></tr>
+                <tr><td>42</td><td>8,505</td><td>305</td></tr>
+                <tr><td>43</td><td>8,815</td><td>310</td></tr>
+                <tr><td>44</td><td>9,130</td><td>315</td></tr>
+                <tr><td>45</td><td>9,450</td><td>320</td></tr>
+                <tr><td>46</td><td>9,775</td><td>325</td></tr>
+                <tr><td>47</td><td>10,105</td><td>330</td></tr>
+                <tr><td>48</td><td>10,440</td><td>335</td></tr>
+                <tr><td>49</td><td>10,780</td><td>340</td></tr>
+                <tr><td>50</td><td>11,125</td><td>345</td></tr>
+                <tr><td>51</td><td>11,475</td><td>350</td></tr>
+                <tr><td>52</td><td>11,830</td><td>355</td></tr>
+                <tr><td>53</td><td>12,190</td><td>360</td></tr>
+                <tr><td>54</td><td>12,555</td><td>365</td></tr>
+                <tr><td>55</td><td>12,925</td><td>370</td></tr>
+                <tr><td>56</td><td>13,300</td><td>375</td></tr>
+                <tr><td>57</td><td>13,680</td><td>380</td></tr>
+                <tr><td>58</td><td>14,065</td><td>385</td></tr>
+                <tr><td>59</td><td>14,455</td><td>390</td></tr>
+                <tr><td>60</td><td>14,850</td><td>395</td></tr>
+                <tr><td>61</td><td>15,250</td><td>400</td></tr>
+                <tr><td>62</td><td>15,655</td><td>405</td></tr>
+                <tr><td>63</td><td>16,065</td><td>410</td></tr>
+                <tr><td>64</td><td>16,480</td><td>415</td></tr>
+                <tr><td>65</td><td>16,900</td><td>420</td></tr>
+                <tr><td>66</td><td>17,325</td><td>425</td></tr>
+                <tr><td>67</td><td>17,755</td><td>430</td></tr>
+                <tr><td>68</td><td>18,190</td><td>435</td></tr>
+                <tr><td>69</td><td>18,630</td><td>440</td></tr>
+                <tr><td>70</td><td>19,075</td><td>445</td></tr>
+                <tr><td>71</td><td>19,525</td><td>450</td></tr>
+                <tr><td>72</td><td>19,980</td><td>455</td></tr>
+                <tr><td>73</td><td>20,440</td><td>460</td></tr>
+                <tr><td>74</td><td>20,905</td><td>465</td></tr>
+                <tr><td>75</td><td>21,375</td><td>470</td></tr>
+                <tr><td>76</td><td>21,850</td><td>475</td></tr>
+                <tr><td>77</td><td>22,330</td><td>480</td></tr>
+                <tr><td>78</td><td>22,815</td><td>485</td></tr>
+                <tr><td>79</td><td>23,305</td><td>490</td></tr>
+                <tr><td>80</td><td>23,800</td><td>495</td></tr>
+                <tr><td>81</td><td>24,300</td><td>500</td></tr>
+                <tr><td>82</td><td>24,805</td><td>505</td></tr>
+                <tr><td>83</td><td>25,315</td><td>510</td></tr>
+                <tr><td>84</td><td>25,830</td><td>515</td></tr>
+                <tr><td>85</td><td>26,350</td><td>520</td></tr>
+                <tr><td>86</td><td>26,875</td><td>525</td></tr>
+                <tr><td>87</td><td>27,405</td><td>530</td></tr>
+                <tr><td>88</td><td>27,940</td><td>535</td></tr>
+                <tr><td>89</td><td>28,480</td><td>540</td></tr>
+                <tr><td>90</td><td>29,025</td><td>545</td></tr>
+                <tr><td>91</td><td>29,575</td><td>550</td></tr>
+                <tr><td>92</td><td>30,130</td><td>555</td></tr>
+                <tr><td>93</td><td>30,690</td><td>560</td></tr>
+                <tr><td>94</td><td>31,255</td><td>565</td></tr>
+                <tr><td>95</td><td>31,825</td><td>570</td></tr>
+                <tr><td>96</td><td>32,400</td><td>575</td></tr>
+                <tr><td>97</td><td>32,980</td><td>580</td></tr>
+                <tr><td>98</td><td>33,565</td><td>585</td></tr>
+                <tr><td>99</td><td>34,155</td><td>590</td></tr>
+                <tr><td>100</td><td>34,750</td><td>595</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="xp-table-wrap">
+                <table class="xp-table xp-table-mini">
+                    <caption>LSCM milestones (levels 150&ndash;1000)</caption>
+                    <thead>
+                        <tr><th scope="col">Level</th><th scope="col">Total LSCM-RP</th></tr>
+                    </thead>
+                    <tbody>
+                <tr><td>150</td><td>70,875</td></tr>
+                <tr><td>200</td><td>119,500</td></tr>
+                <tr><td>250</td><td>375,500</td></tr>
+                <tr><td>500</td><td>650,500</td></tr>
+                <tr><td>750</td><td>925,500</td></tr>
+                <tr><td>1000</td><td>1,200,500</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            </section>
+
+            <section class="page-section">
+                <h2>How these numbers are calculated</h2>
+                <p>
+                    The rank 1&ndash;98 RP values were extracted from the game data by the community; everything else is
+                    reproduced from the progression formulas observed in-game and cross-checked against real results.
+                    Rockstar has never published official XP charts, so these tables are the best community consensus
+                    rather than datamined guarantees.
+                </p>
+                <p>
+                    The whole site is open source. If you notice a value that no longer matches the game after an
+                    update, <a href="https://github.com/gtaoxp/gtaoxp.github.io/issues" target="_blank" rel="noopener">open an issue</a>
+                    and it will be corrected.
+                </p>
+            </section>
+
+            <section class="page-section">
+                <h2>Tips for leveling faster</h2>
+                <p>
+                    Thresholds never change, but how fast you reach them does. Weekly and weekend bonuses (double or
+                    triple RP events) are the single biggest lever: plan your grind around them. Higher-payout
+                    activities and objectives simply bank more XP per hour, and the milestone tables above help you
+                    decide whether a boost or a long session is worth it for the rank you are chasing.
+                </p>
+            </section>
+
+            <section class="page-section">
+                <h2>FAQ</h2>
+                <details class="faq-item">
+                    <summary>What is the maximum rank in GTA Online?</summary>
+                    <p>The rank system goes up to rank 8000. Beyond rank 98, progression follows a fixed formula: 25&times;L&sup2; + 23,575&times;L &minus; 1,023,150 RP, where L is the target rank. In practice, very few players push past rank 100.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the difference between RP, AP and LSCM reputation?</summary>
+                    <p>RP (Reputation Points) feeds your main career rank and unlocks rewards as you progress. AP (Arena Points) feeds the separate Arena rank introduced with the Arena War update. LSCM reputation is the progression track of the LS Car Meet. Each system has its own level curve and its own cap.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do weekly bonuses change these numbers?</summary>
+                    <p>No. The tables show the base XP required to reach each level. Bonuses such as Double RP weekends do not change any threshold &mdash; they simply let you earn the required points faster.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Where do these numbers come from?</summary>
+                    <p>They combine values extracted from the game data by the community with formulas reproduced from observed in-game behaviour, then cross-checked against real results. The project is open source: if you spot an outdated value, please open an issue on GitHub.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is there a limit to Arena rank?</summary>
+                    <p>Yes. Arena rank is capped at 1000. The cumulative Arena Points needed follow the formula 5&times;L&sup2; + 45&times;L.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How does LS Car Meet reputation work?</summary>
+                    <p>It uses a two-phase curve: below rank 200 the cumulative total is (5&times;L&sup2; + 195&times;L)&nbsp;/&nbsp;2, and above that it becomes linear at 1,100&times;L + 100,500. The track is capped at rank 1000.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do I need an account to use the calculator?</summary>
+                    <p>No. The site is free, open source and runs entirely in your browser &mdash; no account, no download. See the privacy page for the minimal analytics that are used.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I use these tables offline?</summary>
+                    <p>Yes. Every page of this site is static HTML: you can save the page locally or browse the open-source repository on GitHub.</p>
+                </details>
+            </section>
+
+            <section class="page-section">
+                <h2>Disclaimer</h2>
+                <p>
+                    This site is not affiliated with, endorsed by, or connected to <strong>Rockstar Games</strong>
+                    or <strong>Take-Two Interactive</strong> in any way. GTA Online is a trademark of Take-Two Interactive.
+                    All XP data is community-sourced and may not be 100% accurate across all game updates.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-brand">GTA Online XP Calculator</p>
+            <nav class="footer-links">
+                <a href="./xp-tables.html">XP Tables</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+                <a href="./privacy.html">Privacy Policy &amp; ToS</a>
+                <a href="https://donate.maitregeek.eu" target="_blank" rel="noopener" class="footer-donate">☕ Support</a>
+                <a href="mailto:contact@maitregeek.eu">contact@maitregeek.eu</a>
+            </nav>
+            <p class="footer-copy">&copy; 2025 <a href="https://portfolio.maitregeek.eu" target="_blank">MaitreGEEK</a> &mdash; Not affiliated with Rockstar Games</p>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>

@@ -583,3 +583,77 @@ body.dark .footer-copy {
 		font-size: 0.82rem;
 	}
 }
+
+/* ===== XP TABLES PAGE ===== */
+.xp-table-wrap {
+	overflow-x: auto;
+	margin: 14px 0;
+}
+
+.xp-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+.xp-table caption {
+	caption-side: top;
+	text-align: left;
+	font-weight: bold;
+	padding: 6px 0;
+}
+
+.xp-table th,
+.xp-table td {
+	padding: 6px 12px;
+	text-align: right;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+	white-space: nowrap;
+}
+
+.xp-table th:first-child,
+.xp-table td:first-child {
+	text-align: left;
+}
+
+.xp-table thead th {
+	background: #2d6eb9;
+	color: #fff;
+}
+
+.xp-table tbody tr:nth-child(even) {
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.xp-table-mini {
+	max-width: 420px;
+}
+
+body.dark .xp-table th,
+body.dark .xp-table td {
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark .xp-table tbody tr:nth-child(even) {
+	background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== FAQ ===== */
+.faq-item {
+	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+	padding: 2px 0;
+}
+
+.faq-item summary {
+	cursor: pointer;
+	font-weight: bold;
+	padding: 10px 0;
+}
+
+.faq-item p {
+	margin: 4px 0 14px;
+}
+
+body.dark .faq-item {
+	border-color: rgba(255, 255, 255, 0.1);
+}
