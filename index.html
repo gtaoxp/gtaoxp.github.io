@@ -379,8 +379,8 @@ var uspInterval = setInterval(checkIfUspIsReady, 6000);
                 <li><a href="./about.html">About</a></li>
                 <li><a href="./contact.html">Contact</a></li>
             </ul>
-            <button class="nav-theme-btn" onclick="setLuminosity()" title="Toggle dark mode">
-                <img id="lumicon" src="./assets/lumicon.png" alt="Toggle theme">
+            <button class="nav-theme-btn" onclick="setLuminosity()" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <img id="lumicon" src="./assets/lumicon.png" alt="" aria-hidden="true">
             </button>
         </nav>
     </header>
@@ -405,7 +405,7 @@ var uspInterval = setInterval(checkIfUspIsReady, 6000);
                     <input type="number" id="singleLevel" placeholder="e.g. 100" min="1" oninput="calculateSingleLevel()">
                 </div>
                 <button onclick="calculateSingleLevel()">Calculate XP</button>
-                <p id="singleResult"></p>
+                <p id="singleResult" aria-live="polite"></p>
             </div>
 
             <div class="card">
@@ -421,7 +421,7 @@ var uspInterval = setInterval(checkIfUspIsReady, 6000);
                     </div>
                 </div>
                 <button onclick="calculateBetweenLevels()">Calculate XP Between Levels</button>
-                <p id="betweenLevelsResult"></p>
+                <p id="betweenLevelsResult" aria-live="polite"></p>
             </div>
         </div>
     </main>
