@@ -1,15 +1,25 @@
 /* ===== FONTS ===== */
 @font-face {
 	font-family: "GTAV";
-	src: url("../assets/pricedown.otf");
+	src: url("../assets/pricedown.woff2") format("woff2"), url("../assets/pricedown.otf") format("opentype");
+	font-display: swap;
 }
 @font-face {
 	font-family: "signpainter";
-	src: url("../assets/signpainter.otf");
+	src: url("../assets/signpainter.woff2") format("woff2"), url("../assets/signpainter.otf") format("opentype");
+	font-display: swap;
 }
 @font-face {
 	font-family: "chalet";
-	src: url("../assets/chalet.otf");
+	src: url("../assets/chalet.woff2") format("woff2"), url("../assets/chalet.otf") format("opentype");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Roboto";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../assets/roboto-latin.woff2") format("woff2");
 }
 
 /* ===== RESET & BASE ===== */
