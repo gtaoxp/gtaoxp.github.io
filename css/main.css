@@ -268,7 +268,7 @@ p#betweenLevelsResult {
 }
 
 .page-date {
-	color: #888;
+	color: #595959;
 	font-size: 0.85rem;
 	margin-bottom: 30px;
 }
@@ -324,7 +324,7 @@ p#betweenLevelsResult {
 }
 
 .muted-note {
-	color: #888 !important;
+	color: #595959 !important;
 	font-style: italic;
 	font-size: 0.9rem;
 }
@@ -673,4 +673,12 @@ body.dark .faq-item {
 
 .skip-link:focus {
 	left: 0;
+}
+
+body.dark .page-date {
+	color: #a0a0a0;
+}
+
+body.dark .muted-note {
+	color: #a0a0a0 !important;
 }
