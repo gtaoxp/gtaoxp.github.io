@@ -657,3 +657,20 @@ body.dark .xp-table tbody tr:nth-child(even) {
 body.dark .faq-item {
 	border-color: rgba(255, 255, 255, 0.1);
 }
+
+/* ===== SKIP LINK ===== */
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	z-index: 200;
+	background: #2d6eb9;
+	color: #fff;
+	padding: 10px 16px;
+	text-decoration: none;
+	border-radius: 0 0 6px 0;
+}
+
+.skip-link:focus {
+	left: 0;
+}
